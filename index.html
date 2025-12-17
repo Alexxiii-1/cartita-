@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti, Mi Amor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 105, 180, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 182, 193, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(255, 192, 203, 0.5) 0%, transparent 50%),
+                radial-gradient(circle at 60% 20%, rgba(255, 105, 180, 0.3) 0%, transparent 50%),
+                linear-gradient(135deg, #ffc0cb 0%, #ffb6c1 20%, #ff69b4 40%, #ffc0cb 60%, #ffb6c1 80%, #ff1493 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><text y="20" font-size="20">💕</text></svg>'), auto;
+        }
+
+        /* Partículas de fondo flotantes */
+        .background-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-heart {
+            position: absolute;
+            font-size: 2em;
+            opacity: 0.15;
+            animation: floatBg 20s infinite ease-in-out;
+        }
+
+        @keyframes floatBg {
+            0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+            25% { transform: translateY(-50px) translateX(30px) rotate(10deg); }
+            50% { transform: translateY(-100px) translateX(-30px) rotate(-10deg); }
+            75% { transform: translateY(-50px) translateX(30px) rotate(10deg); }
+        }
+
+        .container {
+            max-width: 850px;
+            background: 
+                linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 250, 252, 0.98) 100%);
+            border-radius: 40px;
+            padding: 70px;
+            box-shadow: 
+                0 30px 80px rgba(255, 20, 147, 0.3),
+                0 15px 40px rgba(255, 105, 180, 0.2),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.8),
+                inset 0 2px 4px rgba(255, 255, 255, 0.6);
+            position: relative;
+            animation: fadeIn 1.5s ease-in;
+            border: 3px solid;
+            border-image: linear-gradient(135deg, #ff1493, #ff69b4, #ffc0cb, #ff69b4, #ff1493) 1;
+        }
+
+        /* Borde decorativo exterior */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            background: linear-gradient(135deg, #ff1493, #ff69b4, #ffc0cb, #ffb6c1, #ff1493);
+            border-radius: 43px;
+            z-index: -1;
+            opacity: 0.6;
+            filter: blur(8px);
+            animation: borderGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { opacity: 0.6; filter: blur(8px); }
+            50% { opacity: 0.9; filter: blur(12px); }
+        }
+
+        /* Esquinas decorativas con flores */
+        .corner-decoration {
+            position: absolute;
+            font-size: 2.5em;
+            z-index: 10;
+            animation: cornerPulse 3s ease-in-out infinite;
+        }
+
+        .corner-decoration.top-left { top: -15px; left: -15px; }
+        .corner-decoration.top-right { top: -15px; right: -15px; }
+        .corner-decoration.bottom-left { bottom: -15px; left: -15px; }
+        .corner-decoration.bottom-right { bottom: -15px; right: -15px; }
+
+        @keyframes cornerPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.15) rotate(10deg); }
+        }
+
+        /* Detalles decorativos en los bordes */
+        .border-flower {
+            position: absolute;
+            font-size: 1.8em;
+            animation: borderFlowerFloat 4s ease-in-out infinite;
+        }
+
+        .border-flower.top { top: -20px; left: 50%; transform: translateX(-50%); }
+        .border-flower.bottom { bottom: -20px; left: 50%; transform: translateX(-50%); }
+        .border-flower.left { left: -20px; top: 50%; transform: translateY(-50%); }
+        .border-flower.right { right: -20px; top: 50%; transform: translateY(-50%); }
+
+        @keyframes borderFlowerFloat {
+            0%, 100% { transform: translateX(-50%) translateY(0) rotate(0deg); }
+            50% { transform: translateX(-50%) translateY(-10px) rotate(180deg); }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .title {
+            font-size: 3.2em;
+            background: linear-gradient(135deg, #ff1493, #ff69b4, #ff1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 4px 8px rgba(255, 20, 147, 0.3);
+            margin-bottom: 10px;
+            animation: heartbeat 2s infinite;
+            filter: drop-shadow(2px 2px 4px rgba(255, 105, 180, 0.4));
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10% { transform: scale(1.08); }
+            20% { transform: scale(1); }
+        }
+
+        .subtitle {
+            font-size: 1.6em;
+            background: linear-gradient(135deg, #c71585, #ff69b4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-style: italic;
+        }
+
+        .letter-content {
+            font-size: 1.15em;
+            line-height: 1.9;
+            color: #444;
+            text-align: justify;
+            margin-bottom: 30px;
+            background: linear-gradient(to bottom, rgba(255, 240, 245, 0.3), transparent);
+            padding: 25px;
+            border-radius: 20px;
+        }
+
+        .letter-content p {
+            margin-bottom: 20px;
+            text-indent: 30px;
+        }
+
+        .signature {
+            text-align: right;
+            font-size: 1.4em;
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-style: italic;
+            margin-top: 40px;
+            filter: drop-shadow(1px 1px 2px rgba(255, 20, 147, 0.3));
+        }
+
+        .flower {
+            position: fixed;
+            font-size: 3.5em;
+            animation: float 15s infinite;
+            opacity: 0.85;
+            z-index: 1;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 0 5px rgba(255, 182, 193, 0.6));
+        }
+
+        .flower:hover {
+            transform: scale(1.4) rotate(20deg);
+            opacity: 1;
+            filter: drop-shadow(0 0 15px rgba(255, 105, 180, 0.9));
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-35px) rotate(10deg);
+            }
+            50% {
+                transform: translateY(-60px) rotate(-10deg);
+            }
+            75% {
+                transform: translateY(-35px) rotate(10deg);
+            }
+        }
+
+        .flower:nth-child(1) { top: 5%; left: 5%; animation-delay: 0s; }
+        .flower:nth-child(2) { top: 15%; right: 8%; animation-delay: 2s; }
+        .flower:nth-child(3) { top: 35%; left: 3%; animation-delay: 4s; }
+        .flower:nth-child(4) { top: 55%; right: 5%; animation-delay: 1s; }
+        .flower:nth-child(5) { top: 75%; left: 10%; animation-delay: 3s; }
+        .flower:nth-child(6) { top: 10%; right: 18%; animation-delay: 5s; }
+        .flower:nth-child(7) { top: 45%; left: 2%; animation-delay: 2.5s; }
+        .flower:nth-child(8) { top: 65%; right: 12%; animation-delay: 4.5s; }
+        .flower:nth-child(9) { top: 25%; left: 12%; animation-delay: 1.5s; }
+        .flower:nth-child(10) { top: 85%; right: 8%; animation-delay: 3.5s; }
+        .flower:nth-child(11) { top: 30%; right: 3%; animation-delay: 0.5s; }
+        .flower:nth-child(12) { top: 60%; left: 7%; animation-delay: 4.8s; }
+        .flower:nth-child(13) { top: 90%; left: 20%; animation-delay: 2.2s; }
+        .flower:nth-child(14) { top: 20%; left: 18%; animation-delay: 3.8s; }
+        .flower:nth-child(15) { top: 70%; right: 20%; animation-delay: 1.8s; }
+        .flower:nth-child(16) { top: 40%; right: 15%; animation-delay: 5.5s; }
+
+        .heart-decoration {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 2em;
+            animation: pulse 2s infinite;
+            filter: drop-shadow(0 0 8px rgba(255, 105, 180, 0.6));
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+            50% {
+                transform: scale(1.3);
+                opacity: 1;
+            }
+        }
+
+        .heart-decoration:nth-child(1) { top: 15px; left: 15px; }
+        .heart-decoration:nth-child(2) { top: 15px; right: 15px; }
+        .heart-decoration:nth-child(3) { bottom: 15px; left: 15px; }
+        .heart-decoration:nth-child(4) { bottom: 15px; right: 15px; }
+
+        .decorative-line {
+            width: 85%;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #ff1493, #ff69b4, #ff1493, transparent);
+            margin: 35px auto;
+            box-shadow: 0 2px 8px rgba(255, 20, 147, 0.3);
+            border-radius: 2px;
+        }
+
+        .love-phrase {
+            position: fixed;
+            font-size: 2em;
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            pointer-events: none;
+            animation: fadeUp 2s ease-out forwards;
+            z-index: 9999;
+            font-family: 'Brush Script MT', cursive;
+            filter: drop-shadow(0 0 10px rgba(255, 20, 147, 0.5));
+        }
+
+        @keyframes fadeUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(0.5);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(-50px) scale(1.3);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-120px) scale(0.8);
+            }
+        }
+
+        .heart-particle {
+            position: fixed;
+            font-size: 1.8em;
+            pointer-events: none;
+            animation: heartFloat 1.5s ease-out forwards;
+            z-index: 9999;
+            filter: drop-shadow(0 0 5px rgba(255, 105, 180, 0.8));
+        }
+
+        @keyframes heartFloat {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-180px) scale(0.2) rotate(360deg);
+            }
+        }
+
+        /* Brillos en el contenedor */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #ff69b4, 0 0 20px #ff1493;
+            animation: sparkleAnimation 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkleAnimation {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 30px;
+            }
+            .title {
+                font-size: 2.2em;
+            }
+            .letter-content {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Corazones de fondo -->
+    <div class="background-hearts" id="bgHearts"></div>
+
+    <!-- Flores flotantes - Margaritas y Girasoles -->
+    <div class="flower">🌼</div>
+    <div class="flower">🌻</div>
+    <div class="flower">🌼</div>
+    <div class="flower">🌻</div>
+    <div class="flower">🌼</div>
+    <div class="flower">🌻</div>
+    <div class="flower">🌼</div>
+    <div class="flower">🌻</div>
+    <div class="flower">🌼</div>
+    <div class="flower">🌻</div>
+    <div class="flower">🌼</div>
+    <div class="flower">🌻</div>
+    <div class="flower">🌼</div>
+    <div class="flower">🌻</div>
+    <div class="flower">🌼</div>
+    <div class="flower">🌻</div>
+
+    <div class="container">
+        <!-- Decoraciones en esquinas -->
+        <div class="corner-decoration top-left">🌸</div>
+        <div class="corner-decoration top-right">🌸</div>
+        <div class="corner-decoration bottom-left">🌸</div>
+        <div class="corner-decoration bottom-right">🌸</div>
+
+        <!-- Flores en los bordes -->
+        <div class="border-flower top">🌺</div>
+        <div class="border-flower bottom">🌺</div>
+        <div class="border-flower left">🌺</div>
+        <div class="border-flower right">🌺</div>
+
+        <!-- Corazones decorativos -->
+        <div class="heart-decoration">💕</div>
+        <div class="heart-decoration">💕</div>
+        <div class="heart-decoration">💕</div>
+        <div class="heart-decoration">💕</div>
+
+        <div class="header">
+            <div class="title">💖 Para Ti, Mi tikita bella 💖</div>
+            <div class="subtitle">Una carta con todo mi amor </div>
+        </div>
+
+        <div class="decorative-line"></div>
+
+        <div class="letter-content">
+            <p>Hoy deseo poder abrir mi corazón para ti, y así poder dejar que cada palabra sea un reflejo de lo que siento por ti, y todo eso que provocas, porque algunas veces me quedo corto cuando intento decirlo, porque lo que inspiras en mí es taaan grande que podría parecer imposible de contener en unas pequeñas palabras, y por eso mismo quiero escribir esta carta, para que quede como un recuerdo de lo que eres para mí, de toda esa alegría que generas, de que me haces sonreír incluso en los días más difíciles.</p>
+
+            <p>Desde que tú llegaste a mi vida, todo cambió, fue tan diferente, fue un cambio repentino, como si la luz de un amanecer iluminara cada rincón; hasta el más oscuro de ellos. Para mí, tú eres esa luz, una luz que me guía, que me hace recordar que siempre hay motivos para poder seguir en la vida, que el amor real existe y que yo tuve la fortuna de encontrarlo en ti.</p>
+
+            <p>Quiero que sepas que cada palabra tuya me enamora, que tu risa me contagia, y que no hay día que no te piense. Que tu mirada me calma y tus palabras me llenan de fuerza, incluso cuando nos mantenemos en silencio. Son pequeñas pruebas de que estás conmigo, de que tu compañía es real y tu cariño también, y no hay nada en este mundo que me haga sentir más completo que estar a tu lado, y lo mismo me hace pensar en todo lo que hemos compartido en taaaan poco tiempo, los momentos de alegría y esas conversaciones largas, esos abrazos que hicieron parecer que el tiempo se detuvo.</p>
+
+            <p>También pienso que en algún momento llegarán retos, que con ellos tenemos que ser pacientes y poder escucharnos para así poder crecer juntos. Todo eso me hace pensar que tengo que valorar más el tiempo, en lo que tenemos, si te das cuenta nuestro amor no es pasajero ni frágil. Siento que es algo real y lleno de esperanzas.</p>
+
+            <p>Hoy quiero que sepas que mi cariño no se mide por unas pocas palabras ni en gestos, mi cariño lo quiero demostrar en lo cotidiano, en querer cuidarte, en querer apoyarte y sobre todo en tus sueños, para poder darte la mano y así juntos lograrlos, poder estar presente para cuando me necesites, darte mi cariño, que haga como si renovara cada día tuyo, y juntos descubrir razones para poder amarnos aún más.</p>
+
+            <p>Espero poder tener un futuro contigo, juntos poder construir nuestra historia poco a poco, compartir risas, viajes, ideas y momentos que hacen único todo, porque al final son los más valiosos, poder caminar de tu mano, una tarde llena de abrazos, incluso besos, porque contigo lo más sencillo puede ser extraordinario.</p>
+
+            <p>Gracias por ser tú y regalarme tooodo tu amor y confiar demasiado en mí, por enseñarme que nuevamente puedo amar y aprender a crecer y entregarme sin miedo. Prometo que siempre cuidaré de tu corazón y que lucharé por nosotros, que nunca te dejaré de recordar que eres demasiado especial para mí.</p>
+
+            <p>Sé que es largo el texto, pero aun así no logro expresar todo lo que deseo, que todo está escrito con amor y con cariño.</p>
+        </div>
+
+        <div class="decorative-line"></div>
+
+        <div class="signature">
+            Con todo mi amor 💕<br>
+            ❤️ siempre seras la parte más hermosa de mi mundo ❤️
+        </div>
+    </div>
+
+    <script>
+        // Crear corazones de fondo
+        const bgHeartsContainer = document.getElementById('bgHearts');
+        for (let i = 0; i < 15; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'bg-heart';
+            heart.textContent = ['💕', '💖', '💗'][Math.floor(Math.random() * 3)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 10 + 's';
+            bgHeartsContainer.appendChild(heart);
+        }
+
+        // Crear brillos en el contenedor
+        const container = document.querySelector('.container');
+        for (let i = 0; i < 8; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+            container.appendChild(sparkle);
+        }
+
+        // Frases de amor románticas
+        const lovePhrases = [
+            "Eres mi razón de existir",
+            "Mi corazón late por ti",
+            "Contigo encontré el amor verdadero",
+            "Eres la dueña de mi corazón",
+            "Mi alma te pertenece",
+            "Eres mi sueño hecho realidad",
+            "Te amaré por toda la eternidad",
+            "Eres mi luz en la oscuridad",
+            "Mi vida tiene sentido contigo",
+            "Eres mi amor infinito",
+            "Contigo soy completamente feliz",
+            "Eres mi tesoro más preciado",
+            "Mi mundo gira a tu alrededor",
+            "Eres mi todo y más",
+            "Te llevo en cada latido",
+            "Eres mi destino",
+            "Contigo el tiempo se detiene",
+            "Eres mi felicidad eterna",
+            "Mi corazón te eligió a ti",
+            "Eres mi amor para siempre",
+            "Contigo descubrí el verdadero amor",
+            "Eres mi razón de sonreír",
+            "Mi alma gemela eres tú",
+            "Eres mi inspiración diaria",
+            "Te amo más allá de las palabras",
+            "Eres mi paraíso",
+            "Contigo quiero envejecer",
+            "Eres mi compañera perfecta",
+            "Mi corazón es tuyo para siempre",
+            "Eres mi mayor bendición"
+        ];
+
+        // Función para crear frases de amor al hacer clic
+        document.body.addEventListener('click', function(e) {
+            // Crear frase de amor
+            const phrase = document.createElement('div');
+            phrase.className = 'love-phrase';
+            phrase.textContent = lovePhrases[Math.floor(Math.random() * lovePhrases.length)];
+            phrase.style.left = e.clientX + 'px';
+            phrase.style.top = e.clientY + 'px';
+            document.body.appendChild(phrase);
+
+            // Crear partículas de corazones
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart-particle';
+                    heart.textContent = ['💕', '💖', '💗', '💓', '💝', '💘'][Math.floor(Math.random() * 6)];
+                    const angle = (Math.PI * 2 * i) / 6;
+                    const distance = 40;
+                    heart.style.left = (e.clientX + Math.cos(angle) * distance) + 'px';
+                    heart.style.top = (e.clientY + Math.sin(angle) * distance) + 'px';
+                    document.body.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 1500);
+                }, i * 50);
+            }
+
+            // Eliminar frase después de la animación
+            setTimeout(() => phrase.remove(), 2000);
+        });
+
+        // Animación extra en las flores al pasar el mouse
+        const flowers = document.querySelectorAll('.flower');
+        flowers.forEach(flower => {
+            flower.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.6) rotate(360deg)';
+            });
+            flower.addEventListener('mouseleave', function() {
+                this.style.transform = '';
+            });
+        });
+    </script>
+</body>
+</html>
